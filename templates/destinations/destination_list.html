@@ -1,0 +1,70 @@
+{% extends 'base.html' %} {% block content %}
+<h1>Ethiopian Destinations</h1>
+<p>
+  Explore our curated collection of heritage sites, modern cities, and natural
+  wonders.
+</p>
+
+{% if destinations %}
+<div
+  style="
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+  "
+>
+  {% for dest in destinations %}
+  <div style="border: 1px solid #ddd; padding: 15px; border-radius: 8px">
+    {% if dest.image %}
+    <img
+      src="{{ dest.image.url }}"
+      alt="{{ dest.name }}"
+      style="
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-bottom: 10px;
+      "
+    />
+    {% else %}
+    <div
+      style="
+        width: 100%;
+        height: 200px;
+        background: #f0f0f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        color: #999;
+      "
+    >
+      No Image
+    </div>
+    {% endif %}
+    <h3>{{ dest.name }}</h3>
+    <p><strong>{{ dest.city }}, {{ dest.region }}</strong></p>
+    <p>{{ dest.description|truncatewords:20 }}</p>
+    {% if dest.is_unesco %}
+    <span
+      style="
+        background: #b45309;
+        color: white;
+        padding: 3px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+      "
+      >UNESCO Site</span
+    >
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<p>
+  No destinations added yet. <a href="/admin/">Add some in the admin panel</a>!
+</p>
+{% endif %} {% endblock %}

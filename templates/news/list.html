@@ -1,0 +1,14 @@
+{% extends 'base.html' %} {% block content %}
+<h1>Travel News & Updates</h1>
+<p>Latest news about Ethiopian tourism, travel tips, and site updates.</p>
+
+{% if articles %} {% for article in articles %}
+<div style="border-bottom: 1px solid #ddd; padding: 20px 0">
+  <h2>{{ article.title }}</h2>
+  <small style="color: #666">{{ article.published_date|date:"F d, Y" }}</small>
+  <p>{{ article.content|truncatewords:30 }}</p>
+  <a href="#" style="color: #b45309">Read more →</a>
+</div>
+{% endfor %} {% else %}
+<p>No news articles yet. <a href="/admin/">Add some in admin</a>!</p>
+{% endif %} {% endblock %}

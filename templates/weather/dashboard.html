@@ -1,0 +1,59 @@
+{% extends 'base.html' %} {% block content %}
+<h1>Weather in Ethiopia</h1>
+<p>
+  Check real-time weather conditions for tourist destinations across Ethiopia.
+</p>
+
+<!-- City Search -->
+<form method="get" style="margin: 20px 0">
+  <label>Choose City:</label>
+  <select name="city" onchange="this.form.submit()">
+    {% for c in cities %}
+    <option value="{{ c }}" {% if c == city %}selected{% endif %}>{{ c }}</option>
+    </option>
+    {% endfor %}
+  </select>
+  <button type="submit">Check Weather</button>
+</form>
+
+{% if weather %}
+<div
+  style="
+    background: linear-gradient(135deg, #b45309, #d4af37);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 400px;
+  "
+>
+  <h2>{{ weather.city }}</h2>
+  <img
+    src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png"
+    alt="{{ weather.description }}"
+  />
+  <div style="font-size: 48px; font-weight: bold">
+    {{ weather.temperature }}°C
+  </div>
+  <p style="text-transform: capitalize; font-size: 18px">
+    {{ weather.description }}
+  </p>
+
+  <div style="display: flex; justify-content: space-around; margin-top: 20px">
+    <div>
+      <strong>Feels Like</strong><br />
+      {{ weather.feels_like }}°C
+    </div>
+    <div>
+      <strong>Humidity</strong><br />
+      {{ weather.humidity }}%
+    </div>
+    <div>
+      <strong>Wind</strong><br />
+      {{ weather.wind_speed }} m/s
+    </div>
+  </div>
+</div>
+{% else %}
+<p>Weather data unavailable. Please check your API key or try again later.</p>
+{% endif %} {% endblock %}
